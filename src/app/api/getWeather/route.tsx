@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 //Este endpoint es el responsable de traer la informacion del clima
 
@@ -15,6 +15,7 @@ export async function GET() {
   try {
     const response = await fetch(url, options);
     const result = await response.json();
+
     return NextResponse.json({
       result,
     });

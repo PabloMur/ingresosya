@@ -2,41 +2,63 @@
 import Image from "next/image";
 import backgroundDesktop from "../../../public/background.png";
 import { LoginGoogleBtn } from "@/components/buttons/LoginGoogleBtn";
-import { useProtectedPage } from "@/hooks/uiHooks";
+import { useProtectedPage, useGuestLogin } from "@/hooks/uiHooks";
 
 const LoginPage = () => {
   useProtectedPage();
+  const handleGuestLogin = useGuestLogin();
 
   return (
-    <div className="h-screen w-full flex flex-col sm:flex-row justify-center items-center bg-slate-50 sm:p-20">
-      <div className="h-[500px] sm:h-full w-full sm:w-[450px] text-black flex justify-center items-center overflow-hidden sm:rounded-3xl relative">
+    <div className="h-screen w-full flex flex-col sm:flex-row bg-slate-50">
+      {/* Image side */}
+      <div className="h-[260px] sm:h-full sm:w-[45%] relative overflow-hidden">
         <Image
           src={backgroundDesktop}
-          alt="Mobile illustrative image"
-          layout="fill"
-          objectFit="cover"
-          objectPosition="top"
-          className="block sm:hidden" // Mostrar en móviles
+          alt="Illustrative image"
+          fill
+          style={{ objectFit: "cover", objectPosition: "center top" }}
         />
-
-        <Image
-          src={backgroundDesktop}
-          alt="Desktop illustrative image"
-          layout="fill"
-          objectFit="cover"
-          objectPosition="top right"
-          className="hidden sm:block" // Mostrar en pantallas más grandes
-        />
+        <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-slate-900/50 to-transparent" />
       </div>
 
-      <div className="w-full sm:w-1/2 flex flex-col justify-center items-center text-black h-full sm:rounded-3xl p-10">
-        <h2 className="font-bold text-2xl sm:text-3xl text-red-600 w-full text-center">
-          Bienvenido a IngresosYa!
-        </h2>
-        <h4 className="p-10 sm:text-xl text-black/80 font-bold">
-          Inicia Sesión
-        </h4>
-        <LoginGoogleBtn />
+      {/* Form side */}
+      <div className="flex-1 flex flex-col justify-center items-center p-8 sm:p-16">
+        <div className="w-full max-w-sm">
+          <div className="flex items-center gap-2 mb-10">
+            <span className="bg-red-600 text-white font-black text-xs px-2 py-1 rounded-lg">
+              IY
+            </span>
+            <span className="text-slate-800 font-bold text-base tracking-tight">
+              IngresosYa
+            </span>
+          </div>
+
+          <h2 className="font-bold text-2xl sm:text-3xl text-red-600 w-full text-center">
+            Bienvenido a IngresosYa!
+          </h2>
+          <p className="p-6 sm:text-xl text-black/80 font-bold text-center">
+            Inicia Sesión
+          </p>
+
+          <LoginGoogleBtn />
+
+          <div className="flex items-center gap-3 my-5">
+            <div className="flex-1 h-px bg-slate-200" />
+            <span className="text-xs text-slate-400 font-medium">o</span>
+            <div className="flex-1 h-px bg-slate-200" />
+          </div>
+
+          <button
+            onClick={handleGuestLogin}
+            className="w-full flex items-center justify-center gap-2 border border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300 transition-colors px-4 py-3 rounded-xl text-sm font-semibold"
+          >
+            Explorar como invitado
+          </button>
+
+          <p className="text-xs text-slate-300 text-center mt-8">
+            Al continuar, aceptás los términos y condiciones de IngresosYa.
+          </p>
+        </div>
       </div>
     </div>
   );

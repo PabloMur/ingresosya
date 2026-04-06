@@ -10,14 +10,15 @@ const WelcomeMessage = () => {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-        className="hidden md:flex justify-center items-center"
+        transition={{ duration: 0.4 }}
+        className="hidden md:flex justify-center items-center gap-2.5"
       >
-        <p className="text-black font-bold">
-          Bienvenido de nuevo {firstName} 👋
+        <p className="text-slate-500 text-sm">
+          Hola,{" "}
+          <span className="text-slate-800 font-semibold">{firstName}</span>
         </p>
-        <div className="bg-purple-700 rounded-full p-2 h-8 w-8 flex justify-center items-center ml-2">
-          <p>{firstLetterName}</p>
+        <div className="bg-red-600 rounded-full h-8 w-8 flex justify-center items-center shadow-sm">
+          <p className="text-white text-xs font-bold">{firstLetterName}</p>
         </div>
       </motion.div>
     )

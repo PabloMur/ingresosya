@@ -15,7 +15,7 @@ const FoldableMenu = () => {
   const { menuActive, handleMenuState } = useFoldableMenu();
 
   const navigationButtons = [
-    { route: "/", icon: home, label: "Inicio" },
+    { route: "/home", icon: home, label: "Inicio" },
     { route: "/profile", icon: profile, label: "Perfil" },
     { route: "/settings", icon: settings, label: "Configurar" },
     { route: "/reports", icon: reports, label: "Reportes" },
@@ -27,21 +27,29 @@ const FoldableMenu = () => {
 
   return (
     menuActive && (
-      <div className="absolute top-[10vh] left-0 bg-black/70 w-full h-[90vh] z-20 flex flex-col justify-start items-start">
-        <div className="h-full w-3/4 bg-white p-10 flex flex-col justify-between">
-          <ul>
-            {navigationButtons.map(({ route, icon, label }) => (
-              <NavigationBtn
-                key={route}
-                route={route}
-                icon={icon}
-                handler={handleMenuState}
-              >
-                {label}
-              </NavigationBtn>
-            ))}
-          </ul>
-          <CloseSession />
+      <div className="absolute top-[10vh] left-0 bg-black/60 backdrop-blur-sm w-full h-[90vh] z-20 flex flex-col justify-start items-start">
+        <div className="h-full w-3/4 max-w-xs bg-white flex flex-col justify-between shadow-xl">
+          <div className="p-4 pt-6">
+            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-3">
+              Navegación
+            </p>
+            <ul className="flex flex-col gap-0.5">
+              {navigationButtons.map(({ route, icon, label }) => (
+                <NavigationBtn
+                  key={route}
+                  route={route}
+                  icon={icon}
+                  handler={handleMenuState}
+                  variant="light"
+                >
+                  {label}
+                </NavigationBtn>
+              ))}
+            </ul>
+          </div>
+          <div className="p-4 border-t border-slate-100">
+            <CloseSession />
+          </div>
         </div>
       </div>
     )

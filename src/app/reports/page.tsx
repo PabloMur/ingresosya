@@ -7,45 +7,37 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
 } from "recharts";
 
-// Definición del tipo para los datos de las ganancias
 interface EarningsData {
   date: string;
   earnings: number;
 }
 
-// Datos mockeados
 const mockData: EarningsData[] = [
-  { date: "2024-07-01", earnings: 20000 },
-  { date: "2024-07-02", earnings: 25000 },
-  { date: "2024-07-03", earnings: 15000 },
-  { date: "2024-07-04", earnings: 40000 },
-  { date: "2024-07-05", earnings: 20000 },
+  { date: "01/07", earnings: 20000 },
+  { date: "02/07", earnings: 25000 },
+  { date: "03/07", earnings: 15000 },
+  { date: "04/07", earnings: 40000 },
+  { date: "05/07", earnings: 20000 },
 ];
 
-// Función para calcular el promedio mensual
 const calculateMonthlyAverage = (data: EarningsData[]): string => {
   const total = data.reduce((acc, day) => acc + day.earnings, 0);
-  return (total / data.length).toFixed(2);
+  return (total / data.length).toFixed(0);
 };
 
-// Función para calcular el promedio por hora
 const calculateHourlyAverage = (data: EarningsData[]): string => {
   const total = data.reduce((acc, day) => acc + day.earnings, 0);
-  const totalHours = data.length * 8; // Suponiendo 8 horas por día
-  return (total / totalHours).toFixed(2);
+  const totalHours = data.length * 8;
+  return (total / totalHours).toFixed(0);
 };
 
-// Función para calcular el gasto mensual en combustible
 const calculateMonthlyFuelCost = (data: EarningsData[]): string => {
-  // Suponiendo que se gasta un promedio de 1000 pesos en combustible por día
-  return (data.length * 1000).toFixed(2);
+  return (data.length * 1000).toFixed(0);
 };
 
-// Componente principal
 const ResultsPage: React.FC = () => {
   const [data, setData] = useState<EarningsData[]>([]);
 
@@ -53,72 +45,146 @@ const ResultsPage: React.FC = () => {
     setData(mockData);
   }, []);
 
+  const totalEarnings = mockData.reduce((acc, day) => acc + day.earnings, 0);
+
+  const summaryCards = [
+    {
+      label: "Total ingresos",
+      value: `$${totalEarnings.toLocaleString()}`,
+      icon: "💰",
+      iconBg: "bg-emerald-100",
+      valueColor: "text-emerald-600",
+    },
+    {
+      label: "Total gastos",
+      value: "$2.000",
+      icon: "📉",
+      iconBg: "bg-red-100",
+      valueColor: "text-red-500",
+    },
+    {
+      label: "Ganancia neta",
+      value: "$3.000",
+      icon: "📈",
+      iconBg: "bg-blue-100",
+      valueColor: "text-blue-600",
+    },
+    {
+      label: "Promedio por hora",
+      value: `$${calculateHourlyAverage(data)}`,
+      icon: "⏱️",
+      iconBg: "bg-violet-100",
+      valueColor: "text-violet-600",
+    },
+    {
+      label: "Promedio mensual",
+      value: `$${calculateMonthlyAverage(data)}`,
+      icon: "📅",
+      iconBg: "bg-slate-100",
+      valueColor: "text-slate-600",
+    },
+    {
+      label: "Combustible",
+      value: `$${calculateMonthlyFuelCost(data)}`,
+      icon: "⛽",
+      iconBg: "bg-amber-100",
+      valueColor: "text-amber-600",
+    },
+  ];
+
   return (
-    <div className="p-6 h-[90vh] flex flex-col space-y-6 text-black bg-slate-200 overflow-y-auto w-full">
-      {/* Título */}
-      <div className="bg-white p-4 rounded-lg shadow-md w-full">
-        <h3 className="text-xl font-bold">Resultados</h3>
-      </div>
+    <div className="p-6 h-[90vh] flex flex-col gap-6 bg-slate-50 overflow-y-auto w-full">
 
-      {/* Resumen de Resultados */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
-        <div className="bg-white p-4 rounded-lg shadow-md">
-          <h3 className="text-xl font-bold">Total Ingresos</h3>
-          <p className="text-2xl">
-            ${mockData.reduce((acc, day) => acc + day.earnings, 0)}
-          </p>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow-md">
-          <h3 className="text-xl font-bold">Total Gastos</h3>
-          <p className="text-2xl">$2000</p>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow-md">
-          <h3 className="text-xl font-bold">Ganancia Neta</h3>
-          <p className="text-2xl">$3000</p>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow-md">
-          <h3 className="text-xl font-bold">Promedio de Ganancias por Hora</h3>
-          <p className="text-2xl">${calculateHourlyAverage(data)}</p>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow-md">
-          <h3 className="text-xl font-bold">Promedio de Ganancias por Mes</h3>
-          <p className="text-2xl">${calculateMonthlyAverage(data)}</p>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow-md">
-          <h3 className="text-xl font-bold">Gasto Mensual en Combustible</h3>
-          <p className="text-2xl">${calculateMonthlyFuelCost(data)}</p>
+      {/* Page Header */}
+      <div className="flex items-center gap-3">
+        <div className="bg-blue-100 rounded-xl p-2.5 text-xl">📊</div>
+        <div>
+          <h2 className="text-slate-800 font-bold text-lg">Reportes</h2>
+          <p className="text-slate-400 text-xs">Resumen financiero del período</p>
         </div>
       </div>
 
-      {/* Gráficos */}
-      <div className="bg-white p-4 rounded-lg shadow-md w-full">
-        <h3 className="text-xl font-bold">Gráficos de Rendimiento</h3>
-        <div className="h-64 bg-gray-100 rounded-lg flex justify-center items-center">
+      {/* Summary Cards */}
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {summaryCards.map((card) => (
+          <div
+            key={card.label}
+            className="bg-white rounded-2xl p-4 border border-slate-100 shadow-card flex items-center gap-3"
+          >
+            <div className={`${card.iconBg} rounded-xl p-2.5 text-lg flex-shrink-0`}>
+              {card.icon}
+            </div>
+            <div>
+              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                {card.label}
+              </p>
+              <p className={`text-xl font-black mt-0.5 ${card.valueColor}`}>
+                {card.value}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Chart */}
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-card p-5">
+        <div className="flex items-center justify-between mb-5">
+          <div>
+            <h3 className="text-sm font-bold text-slate-800">Ganancias diarias</h3>
+            <p className="text-xs text-slate-400 mt-0.5">Julio 2024</p>
+          </div>
+          <span className="text-xs bg-slate-100 text-slate-500 px-3 py-1 rounded-full font-medium">
+            Semana actual
+          </span>
+        </div>
+        <div className="h-52">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="date" />
-              <YAxis />
-              <Tooltip />
-              <Legend />
-              <Bar dataKey="earnings" fill="#82ca9d" />
+            <BarChart data={data} barSize={28} margin={{ top: 0, right: 0, left: -10, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+              <XAxis
+                dataKey="date"
+                tick={{ fontSize: 11, fill: "#94a3b8" }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <YAxis
+                tick={{ fontSize: 11, fill: "#94a3b8" }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <Tooltip
+                cursor={{ fill: "#f8fafc" }}
+                contentStyle={{
+                  borderRadius: "12px",
+                  border: "1px solid #e2e8f0",
+                  boxShadow: "0 4px 12px rgb(0 0 0 / 0.08)",
+                  fontSize: "12px",
+                }}
+              />
+              <Bar dataKey="earnings" fill="#3B82F6" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
-      {/* Detalles de Resultados */}
-      <div className="bg-white p-4 rounded-lg shadow-md w-full">
-        <h3 className="text-xl font-bold">Detalles de Resultados</h3>
-        <ul className="divide-y">
+      {/* Detail Table */}
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-card p-5">
+        <h3 className="text-sm font-bold text-slate-800 mb-4">Detalle por día</h3>
+        <ul className="space-y-1">
           {data.map((day, index) => (
-            <li key={index} className="py-2 flex justify-between">
-              <span>{day.date}</span>
-              <span>${day.earnings}</span>
+            <li
+              key={index}
+              className="flex justify-between items-center px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors"
+            >
+              <span className="text-sm text-slate-500">{day.date}</span>
+              <span className="text-sm font-bold text-emerald-600">
+                ${day.earnings.toLocaleString()}
+              </span>
             </li>
           ))}
         </ul>
       </div>
+
     </div>
   );
 };

@@ -3,12 +3,24 @@ import { useState } from "react";
 import exit from "../../../public/exit.svg";
 import Image from "next/image";
 import { signOut } from "next-auth/react";
+import { useRecoilState } from "recoil";
+import { demoModeAtom } from "@/lib/Atoms";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 
 const CloseSession = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [demoMode, setDemoMode] = useRecoilState(demoModeAtom);
+  const { status } = useSession();
+  const router = useRouter();
 
   const handleSignOut = () => {
-    signOut({ callbackUrl: "/", redirect: true }); // Redirige a la página principal después de cerrar sesión
+    if (demoMode) {
+      setDemoMode(false);
+      router.push("/login");
+    } else {
+      signOut({ callbackUrl: "/", redirect: true });
+    }
   };
 
   const handleModal = () => {
@@ -18,48 +30,46 @@ const CloseSession = () => {
   return (
     <div className="w-full flex justify-center items-center">
       <button
-        className="bg-red-600 font-bold rounded-full p-2 px-3 text-white flex justify-center items-center gap-2 hover:shadow-lg w-full"
+        className="w-full flex items-center gap-3 p-3 rounded-lg text-slate-400 hover:text-red-400 hover:bg-white/5 transition-all duration-150 text-sm font-semibold"
         onClick={handleModal}
       >
-        Cerrar Sesión
         <Image
           src={exit}
           alt="close session icon"
-          width={20}
-          height={20}
-        ></Image>
+          width={15}
+          height={15}
+          className="opacity-60"
+        />
+        Cerrar Sesión
       </button>
 
       {isModalOpen && (
-        <div className="fixed bg-black/20 top-0 left-0 right-0 bottom-0 flex justify-center items-center z-50">
-          {/* Este es el modal */}
-          <div className="bg-white rounded-xl overflow-hidden shadow-lg w-1/3">
-            <div className="p-4 flex justify-end">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center z-50">
+          <div className="bg-white rounded-2xl shadow-xl w-[320px] overflow-hidden">
+            <div className="p-6 text-center">
+              <div className="inline-flex bg-red-100 rounded-2xl p-4 mb-4">
+                <span className="text-2xl">🚪</span>
+              </div>
+              <p className="text-slate-800 font-bold text-lg">
+                ¿Cerrar sesión?
+              </p>
+              <p className="text-slate-400 text-sm mt-1">
+                Tendrás que volver a iniciar sesión para acceder.
+              </p>
+            </div>
+            <div className="border-t border-slate-100 p-4 flex gap-2">
               <button
-                className="text-gray-600 hover:text-gray-800"
+                className="flex-1 border border-slate-200 text-slate-600 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors"
                 onClick={handleModal}
               >
-                Cerrar
+                Cancelar
               </button>
-            </div>
-            <div className="p-4">
-              <p className="text-center text-black py-4 font-bold">
-                ¿Seguro que deseas cerrar la sesión?
-              </p>
-              <div className="border-t-2 mt-4 pt-4 flex justify-end space-x-4">
-                <button
-                  className="bg-red-600 text-white px-4 py-2 rounded shadow-lg"
-                  onClick={handleModal}
-                >
-                  Cancelar
-                </button>
-                <button
-                  className="bg-green-600 text-white px-4 py-2 rounded"
-                  onClick={handleSignOut}
-                >
-                  Sí, cerrar sesión
-                </button>
-              </div>
+              <button
+                className="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"
+                onClick={handleSignOut}
+              >
+                Cerrar sesión
+              </button>
             </div>
           </div>
         </div>

@@ -1,3 +1,4 @@
+"use client";
 import { CloseSession } from "./buttons/CloseSession";
 import NavigationBtn from "./ui/NavigationBtn";
 import settings from "../../public/settings.svg";
@@ -12,37 +13,41 @@ import { useHideComponent } from "@/hooks/uiHooks";
 
 const Sidebar = () => {
   const active = !useHideComponent(["/", "/login", "/welcome"]);
+
   return (
     active && (
-      <aside className="hidden text-black bg-white border-r-2  h-[90vh] md:w-1/5 md:min-w-[250px] md:flex flex-col justify-between items-center">
-        <ul className="flex flex-col justify-start items-start w-full p-5">
-          <NavigationBtn route={"/home"} icon={home}>
+      <aside className="hidden bg-slate-900 border-r border-slate-800 h-[90vh] md:w-[220px] md:min-w-[220px] md:flex flex-col justify-between items-center">
+        <ul className="flex flex-col justify-start items-start w-full p-3 gap-0.5 mt-2">
+          <NavigationBtn route={"/home"} icon={home} variant="dark">
             Inicio
           </NavigationBtn>
-          <NavigationBtn route={"/profile"} icon={profile}>
+          <NavigationBtn route={"/profile"} icon={profile} variant="dark">
             Perfil
           </NavigationBtn>
-          <NavigationBtn route={"/settings"} icon={settings}>
+          <NavigationBtn route={"/settings"} icon={settings} variant="dark">
             Configuraciones
           </NavigationBtn>
-          <NavigationBtn route={"/reports"} icon={reports}>
+          <NavigationBtn route={"/reports"} icon={reports} variant="dark">
             Reportes
           </NavigationBtn>
-          <NavigationBtn route={"/cost-entry"} icon={cost}>
+          <NavigationBtn route={"/cost-entry"} icon={cost} variant="dark">
             Costos
           </NavigationBtn>
-          <NavigationBtn route={"/income"} icon={income}>
+          <NavigationBtn route={"/income"} icon={income} variant="dark">
             Ingresos
           </NavigationBtn>
-          <NavigationBtn route={"/tasks"} icon={tasks}>
+          <NavigationBtn route={"/tasks"} icon={tasks} variant="dark">
             Tareas
           </NavigationBtn>
-          <NavigationBtn route={"/support"} icon={support}>
+          <NavigationBtn route={"/support"} icon={support} variant="dark">
             Soporte
           </NavigationBtn>
         </ul>
-        <div className="pb-5">
-          <CloseSession></CloseSession>
+
+        <div className="pb-5 w-full px-3">
+          <div className="border-t border-slate-800 pt-3">
+            <CloseSession />
+          </div>
         </div>
       </aside>
     )

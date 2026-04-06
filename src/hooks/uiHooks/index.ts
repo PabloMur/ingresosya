@@ -1,7 +1,7 @@
 // hooks/uiHooks.ts
 import { useRecoilState } from "recoil";
 import { usePathname, useRouter } from "next/navigation";
-import { foldableMenuAtom, loaderAtom } from "@/lib/Atoms";
+import { foldableMenuAtom, loaderAtom, demoModeAtom } from "@/lib/Atoms";
 import { useSession, signOut, signIn } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { APIgetWeather } from "@/lib/ApiCall";
@@ -30,8 +30,9 @@ export const useGoto = () => {
 
 export const useProtectedPage = () => {
   const { status } = useSession();
+  const [demoMode] = useRecoilState(demoModeAtom);
   const goto = useGoto();
-  if (status === "unauthenticated") {
+  if (!demoMode && status === "unauthenticated") {
     goto("/login");
   }
 };
@@ -42,20 +43,34 @@ export const useSignin = () => {
   };
 };
 export const useHandleLogout = () => {
+  const [, setDemoMode] = useRecoilState(demoModeAtom);
+  const { status } = useSession();
   return () => {
-    signOut({ callbackUrl: "/welcome" });
+    if (status === "authenticated") {
+      signOut({ callbackUrl: "/" });
+    } else {
+      setDemoMode(false);
+    }
+  };
+};
+
+export const useGuestLogin = () => {
+  const [, setDemoMode] = useRecoilState(demoModeAtom);
+  const goto = useGoto();
+  return () => {
+    setDemoMode(true);
+    goto("/home");
   };
 };
 
 export const useStartBtnHook = () => {
   const goto = useGoto();
   const { status } = useSession();
+  const [demoMode] = useRecoilState(demoModeAtom);
 
   return () => {
-    if (status === "unauthenticated") goto("/login");
-    else {
-      goto("/home");
-    }
+    if (status === "unauthenticated" && !demoMode) goto("/login");
+    else goto("/home");
   };
 };
 
@@ -104,9 +119,10 @@ export const useFoldableMenu = () => {
 
 export const useWelcomeMessage = () => {
   const { data: session, status } = useSession();
-  const active = status === "authenticated";
-  const firstName = session?.user?.name?.split(" ")[0];
-  const firstLetterName = firstName?.[0];
+  const [demoMode] = useRecoilState(demoModeAtom);
+  const active = status === "authenticated" || demoMode;
+  const firstName = demoMode ? "Invitado" : session?.user?.name?.split(" ")[0];
+  const firstLetterName = demoMode ? "I" : firstName?.[0];
 
   return { active, firstName, firstLetterName };
 };
