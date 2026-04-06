@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { useRecoilState } from "recoil";
-import { tasksAtom } from "@/lib/Atoms";
+import { tasksAtom, Task } from "@/lib/Atoms";
 
 const TasksPage: React.FC = () => {
   const [tasks, setTasks] = useRecoilState(tasksAtom);
