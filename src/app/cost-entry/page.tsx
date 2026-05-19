@@ -1,100 +1,160 @@
+"use client";
+import { ExpenseCategory, workSessionsAtom } from "@/lib/Atoms";
+import {
+  formatMoney,
+  getExpenseTotal,
+  getNetIncome,
+  getSessionLabel,
+  sortSessionsDesc,
+} from "@/lib/workSessions";
+import { FormEvent, useMemo, useState } from "react";
+import { useRecoilState } from "recoil";
+
+const categories: ExpenseCategory[] = [
+  "Combustible",
+  "Monotributo",
+  "Mantenimiento",
+  "Comida",
+  "Otros",
+];
+
 const CostEntryPage = () => {
+  const [sessions, setSessions] = useRecoilState(workSessionsAtom);
+  const orderedSessions = useMemo(() => sortSessionsDesc(sessions), [sessions]);
+  const [selectedSessionId, setSelectedSessionId] = useState(
+    orderedSessions[0]?.id.toString() || ""
+  );
+  const [category, setCategory] = useState<ExpenseCategory>("Combustible");
+  const [description, setDescription] = useState("Carga extra");
+  const [amount, setAmount] = useState("3500");
+
+  const selectedSession = sessions.find(
+    (session) => session.id.toString() === selectedSessionId
+  );
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!selectedSession) return;
+
+    setSessions((current) =>
+      current.map((session) =>
+        session.id === selectedSession.id
+          ? {
+              ...session,
+              expenses: [
+                ...session.expenses,
+                {
+                  id: Date.now(),
+                  category,
+                  description,
+                  amount: Number(amount) || 0,
+                },
+              ],
+            }
+          : session
+      )
+    );
+    setDescription("");
+    setAmount("");
+  };
+
   const inputClass =
-    "p-2.5 w-full border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-400 transition-colors";
+    "p-2.5 w-full border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-400 transition-colors bg-white";
   const labelClass =
     "block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5";
-  const saveBtn =
-    "bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm";
 
   return (
     <div className="p-6 h-[90vh] flex flex-col gap-6 bg-slate-50 overflow-y-auto w-full">
-
-      {/* Page Header */}
       <div className="flex items-center gap-3">
         <div className="bg-amber-100 rounded-xl p-2.5 text-xl">📋</div>
         <div>
-          <h2 className="text-slate-800 font-bold text-lg">Registro de Costos</h2>
-          <p className="text-slate-400 text-xs">Ingresá tus gastos del día</p>
+          <h2 className="text-slate-800 font-bold text-lg">Agregar gasto</h2>
+          <p className="text-slate-400 text-xs">Los gastos impactan directo en el neto de la jornada</p>
         </div>
       </div>
 
-      {/* Combustible */}
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-card p-6">
-        <div className="flex items-center gap-2 mb-5">
-          <span className="text-lg">⛽</span>
-          <h3 className="text-sm font-bold text-slate-700">Combustible</h3>
-        </div>
-        <form className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-5">
+        <div className="bg-white rounded-2xl border border-slate-100 shadow-card p-6">
+          <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
-              <label className={labelClass}>Monto ($)</label>
-              <input type="number" className={inputClass} placeholder="0.00" />
-            </div>
-            <div>
-              <label className={labelClass}>Fecha</label>
-              <input type="date" className={inputClass} />
-            </div>
-          </div>
-          <div className="flex justify-end">
-            <button type="submit" className={saveBtn}>Guardar</button>
-          </div>
-        </form>
-      </div>
-
-      {/* Monotributo */}
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-card p-6">
-        <div className="flex items-center gap-2 mb-5">
-          <span className="text-lg">🧾</span>
-          <h3 className="text-sm font-bold text-slate-700">Monotributo</h3>
-        </div>
-        <form className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className={labelClass}>Monto ($)</label>
-              <input type="number" className={inputClass} placeholder="0.00" />
-            </div>
-            <div>
-              <label className={labelClass}>Fecha</label>
-              <input type="date" className={inputClass} />
-            </div>
-          </div>
-          <div className="flex justify-end">
-            <button type="submit" className={saveBtn}>Guardar</button>
-          </div>
-        </form>
-      </div>
-
-      {/* Otros costos */}
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-card p-6">
-        <div className="flex items-center gap-2 mb-5">
-          <span className="text-lg">🗂️</span>
-          <h3 className="text-sm font-bold text-slate-700">Otros costos</h3>
-        </div>
-        <form className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="md:col-span-1">
-              <label className={labelClass}>Descripción</label>
-              <input
-                type="text"
+              <label className={labelClass}>Jornada</label>
+              <select
+                value={selectedSessionId}
+                onChange={(event) => setSelectedSessionId(event.target.value)}
                 className={inputClass}
-                placeholder="Ej: Reparación"
-              />
+              >
+                {orderedSessions.map((session) => (
+                  <option key={session.id} value={session.id}>
+                    {getSessionLabel(session.date)} · {session.platform} · neto {formatMoney(getNetIncome(session))}
+                  </option>
+                ))}
+              </select>
             </div>
-            <div>
-              <label className={labelClass}>Monto ($)</label>
-              <input type="number" className={inputClass} placeholder="0.00" />
-            </div>
-            <div>
-              <label className={labelClass}>Fecha</label>
-              <input type="date" className={inputClass} />
-            </div>
-          </div>
-          <div className="flex justify-end">
-            <button type="submit" className={saveBtn}>Guardar</button>
-          </div>
-        </form>
-      </div>
 
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label className={labelClass}>Categoria</label>
+                <select value={category} onChange={(event) => setCategory(event.target.value as ExpenseCategory)} className={inputClass}>
+                  {categories.map((item) => (
+                    <option key={item}>{item}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className={labelClass}>Descripcion</label>
+                <input value={description} onChange={(event) => setDescription(event.target.value)} className={inputClass} placeholder="Ej: Nafta, arreglo, comida" />
+              </div>
+              <div>
+                <label className={labelClass}>Monto</label>
+                <input type="number" value={amount} onChange={(event) => setAmount(event.target.value)} className={inputClass} placeholder="0" />
+              </div>
+            </div>
+
+            <div className="flex justify-end">
+              <button type="submit" className="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
+                Agregar gasto
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside className="bg-white rounded-2xl border border-slate-100 shadow-card p-5 h-fit">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+            Impacto en jornada
+          </p>
+          {selectedSession ? (
+            <>
+              <h3 className="text-base font-black text-slate-800 mt-3">
+                {getSessionLabel(selectedSession.date)} · {selectedSession.platform}
+              </h3>
+              <div className="grid grid-cols-2 gap-3 mt-4">
+                <div className="bg-red-50 rounded-xl p-3">
+                  <p className="text-[10px] font-bold text-red-500 uppercase">Gastos</p>
+                  <p className="text-lg font-black text-red-500">
+                    {formatMoney(getExpenseTotal(selectedSession.expenses))}
+                  </p>
+                </div>
+                <div className="bg-emerald-50 rounded-xl p-3">
+                  <p className="text-[10px] font-bold text-emerald-700 uppercase">Neto</p>
+                  <p className="text-lg font-black text-emerald-700">
+                    {formatMoney(getNetIncome(selectedSession))}
+                  </p>
+                </div>
+              </div>
+              <ul className="mt-4 space-y-2">
+                {selectedSession.expenses.map((expense) => (
+                  <li key={expense.id} className="flex justify-between gap-3 text-sm border-b border-slate-100 pb-2">
+                    <span className="text-slate-500 truncate">{expense.category} · {expense.description}</span>
+                    <span className="font-bold text-slate-700">{formatMoney(expense.amount)}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="text-sm text-slate-400 mt-3">Cargá una jornada para poder asociar gastos.</p>
+          )}
+        </aside>
+      </div>
     </div>
   );
 };
