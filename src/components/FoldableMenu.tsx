@@ -28,9 +28,9 @@ const FoldableMenu = () => {
   return (
     menuActive && (
       <div className="absolute top-[10vh] left-0 bg-black/60 backdrop-blur-sm w-full h-[90vh] z-20 flex flex-col justify-start items-start">
-        <div className="h-full w-3/4 max-w-xs bg-white flex flex-col justify-between shadow-xl">
+        <div className="h-full w-3/4 max-w-xs bg-[#FBF7F2] flex flex-col justify-between shadow-xl">
           <div className="p-4 pt-6">
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-3">
+            <p className="text-[10px] font-bold text-[#8C7B6E] uppercase tracking-widest mb-3 px-3">
               Navegación
             </p>
             <ul className="flex flex-col gap-0.5">
@@ -47,7 +47,7 @@ const FoldableMenu = () => {
               ))}
             </ul>
           </div>
-          <div className="p-4 border-t border-slate-100">
+          <div className="p-4 border-t border-[#F1E9DF]">
             <CloseSession />
           </div>
         </div>

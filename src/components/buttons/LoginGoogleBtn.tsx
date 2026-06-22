@@ -10,7 +10,7 @@ const LoginGoogleBtn = () => {
 
   return (
     <button
-      className="w-full border border-slate-200 hover:border-slate-300 bg-white text-slate-700 font-semibold px-5 py-3 rounded-xl flex justify-center items-center gap-3 shadow-sm hover:shadow-md transition-all duration-200 text-sm"
+      className="w-full border border-[#F1E9DF] hover:border-[#D4C4B5] bg-white text-[#2A2520] font-semibold px-5 py-3 rounded-xl flex justify-center items-center gap-3 shadow-sm hover:shadow-md transition-all duration-200 text-sm"
       onClick={handleSignIn}
     >
       <Image src={googleIcon} alt="google icon" width={18} height={18} />

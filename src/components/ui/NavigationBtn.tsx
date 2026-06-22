@@ -26,13 +26,13 @@ const NavigationBtn = ({
   const baseClass = isDark
     ? `w-full rounded-lg transition-all duration-150 ${
         isActive
-          ? "bg-white/10 border-l-[3px] border-red-500 text-white"
-          : "text-slate-400 hover:bg-white/5 hover:text-slate-200 border-l-[3px] border-transparent"
+          ? "bg-white/10 border-l-[3px] border-[#F0701C] text-white"
+          : "text-[#A89585] hover:bg-white/6 hover:text-white border-l-[3px] border-transparent"
       }`
     : `w-full rounded-xl transition-all duration-150 ${
         isActive
-          ? "bg-red-50 text-red-600 border-l-[3px] border-red-600"
-          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 border-l-[3px] border-transparent"
+          ? "bg-[#FFF5EE] text-[#F0701C] border-l-[3px] border-[#F0701C]"
+          : "text-[#8C7B6E] hover:bg-[#F1E9DF]/60 hover:text-[#2A2520] border-l-[3px] border-transparent"
       }`;
 
   return (

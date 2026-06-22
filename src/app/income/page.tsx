@@ -56,28 +56,28 @@ const IncomePage = () => {
   };
 
   const inputClass =
-    "p-2.5 w-full border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-400 transition-colors bg-white";
+    "p-2.5 w-full border border-[#F1E9DF] rounded-xl text-sm text-[#2A2520] focus:outline-none focus:ring-2 focus:ring-[#F0701C]/20 focus:border-[#F0701C] transition-colors bg-white";
   const labelClass =
-    "block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5";
+    "block text-xs font-bold text-[#8C7B6E] uppercase tracking-wider mb-1.5";
 
   return (
-    <div className="p-6 h-[90vh] flex flex-col gap-6 bg-slate-50 overflow-y-auto w-full">
+    <div className="p-6 h-[90vh] flex flex-col gap-6 bg-[#FBF7F2] overflow-y-auto w-full">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="bg-emerald-100 rounded-xl p-2.5 text-xl">💰</div>
           <div>
-            <h2 className="text-slate-800 font-bold text-lg">Cargar jornada</h2>
-            <p className="text-slate-400 text-xs">Ingresos, horas y combustible en un solo cierre</p>
+            <h2 className="text-[#2A2520] font-bold text-lg">Cargar jornada</h2>
+            <p className="text-[#8C7B6E] text-xs">Ingresos, horas y combustible en un solo cierre</p>
           </div>
         </div>
         <div className="hidden md:block text-right">
-          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Neto estimado</p>
+          <p className="text-[10px] text-[#8C7B6E] font-bold uppercase tracking-wider">Neto estimado</p>
           <p className="text-xl font-black text-emerald-600">{formatMoney(getNetIncome(preview))}</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-5">
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-card w-full p-6">
+        <div className="bg-white rounded-2xl border border-[#F1E9DF] shadow-card w-full p-6">
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div>
@@ -103,8 +103,8 @@ const IncomePage = () => {
               </div>
             </div>
 
-            <div className="border-t border-slate-100 pt-5">
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Resultado del turno</p>
+            <div className="border-t border-[#F1E9DF] pt-5">
+              <p className="text-xs font-bold text-[#8C7B6E] uppercase tracking-wider mb-4">Resultado del turno</p>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
                   <label className={labelClass}>Ingresos app</label>
@@ -137,24 +137,24 @@ const IncomePage = () => {
             </div>
 
             <div className="flex justify-end pt-2">
-              <button type="submit" className="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
+              <button type="submit" className="bg-[#F0701C] hover:bg-[#D55F0F] text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
                 Guardar jornada
               </button>
             </div>
           </form>
         </div>
 
-        <aside className="bg-slate-900 text-white rounded-2xl p-5 shadow-card-md h-fit">
-          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Preview</p>
+        <aside className="bg-[#2A2520] text-white rounded-2xl p-5 shadow-card-md h-fit">
+          <p className="text-[10px] text-[#A89585] font-bold uppercase tracking-widest">Preview</p>
           <p className="text-3xl font-black mt-2">{formatMoney(getNetIncome(preview))}</p>
-          <p className="text-sm text-slate-300 mt-2">Esto es lo que verá el usuario en Inicio apenas guarde.</p>
+          <p className="text-sm text-[#A89585] mt-2">Esto es lo que verá el usuario en Inicio apenas guarde.</p>
           <div className="grid grid-cols-2 gap-3 mt-5">
             <div className="bg-white/10 rounded-xl p-3">
-              <p className="text-[10px] text-slate-400 uppercase font-bold">Bruto</p>
+              <p className="text-[10px] text-[#A89585] uppercase font-bold">Bruto</p>
               <p className="font-black">{formatMoney(preview.appIncome + preview.cashTips)}</p>
             </div>
             <div className="bg-white/10 rounded-xl p-3">
-              <p className="text-[10px] text-slate-400 uppercase font-bold">Gastos</p>
+              <p className="text-[10px] text-[#A89585] uppercase font-bold">Gastos</p>
               <p className="font-black">{formatMoney(preview.expenses[0].amount)}</p>
             </div>
           </div>

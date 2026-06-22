@@ -41,33 +41,31 @@ const TasksPage: React.FC = () => {
   const completed = tasks.filter((t) => t.status === "Completada").length;
 
   return (
-    <div className="bg-slate-50 h-[90vh] w-full p-6 flex flex-col gap-5 overflow-y-auto">
+    <div className="bg-[#FBF7F2] h-[90vh] w-full p-6 flex flex-col gap-5 overflow-y-auto">
 
-      {/* Page Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="bg-blue-100 rounded-xl p-2.5 text-xl">✅</div>
           <div>
-            <h2 className="text-slate-800 font-bold text-lg">Tareas</h2>
-            <p className="text-slate-400 text-xs">
+            <h2 className="text-[#2A2520] font-bold text-lg">Tareas</h2>
+            <p className="text-[#8C7B6E] text-xs">
               {pending} pendientes · {completed} completadas
             </p>
           </div>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="bg-red-600 hover:bg-red-700 transition-colors text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm"
+          className="bg-[#F0701C] hover:bg-[#D55F0F] transition-colors text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm"
         >
           + Nueva tarea
         </button>
       </div>
 
-      {/* Task List */}
       <div className="flex flex-col gap-2">
         {tasks.map((task) => (
           <div
             key={task.id}
-            className="bg-white rounded-2xl border border-slate-100 shadow-card p-4 flex justify-between items-center"
+            className="bg-white rounded-2xl border border-[#F1E9DF] shadow-card p-4 flex justify-between items-center"
           >
             <div className="flex items-center gap-3">
               <div
@@ -79,8 +77,8 @@ const TasksPage: React.FC = () => {
                 <p
                   className={`text-sm font-semibold ${
                     task.status === "Completada"
-                      ? "line-through text-slate-300"
-                      : "text-slate-700"
+                      ? "line-through text-[#C4B5A8]"
+                      : "text-[#2A2520]"
                   }`}
                 >
                   {task.title}
@@ -102,14 +100,14 @@ const TasksPage: React.FC = () => {
                 className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors ${
                   task.status === "Pendiente"
                     ? "bg-emerald-100 text-emerald-700 hover:bg-emerald-200"
-                    : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+                    : "bg-[#F1E9DF] text-[#8C7B6E] hover:bg-[#E8DDD2]"
                 }`}
               >
                 {task.status === "Pendiente" ? "Completar" : "Desmarcar"}
               </button>
               <button
                 onClick={() => deleteTask(task.id)}
-                className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 transition-colors"
+                className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#FFF5EE] text-[#F0701C] hover:bg-[#FFE8D5] transition-colors"
               >
                 Eliminar
               </button>
@@ -118,39 +116,38 @@ const TasksPage: React.FC = () => {
         ))}
 
         {tasks.length === 0 && (
-          <div className="text-center py-12 text-slate-400">
+          <div className="text-center py-12 text-[#8C7B6E]">
             <p className="text-3xl mb-2">📭</p>
             <p className="text-sm font-medium">No tenés tareas todavía</p>
           </div>
         )}
       </div>
 
-      {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center z-50">
-          <div className="bg-white rounded-2xl shadow-xl w-[340px] overflow-hidden">
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50">
+          <div className="bg-white rounded-2xl shadow-xl w-[340px] overflow-hidden border border-[#F1E9DF]">
             <div className="p-6">
-              <h3 className="text-slate-800 font-bold text-base mb-4">Nueva tarea</h3>
+              <h3 className="text-[#2A2520] font-bold text-base mb-4">Nueva tarea</h3>
               <input
                 type="text"
                 value={newTaskTitle}
                 onChange={(e) => setNewTaskTitle(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleAddTask()}
-                className="w-full p-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-400 transition-colors"
+                className="w-full p-2.5 border border-[#F1E9DF] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#F0701C]/20 focus:border-[#F0701C] transition-colors"
                 placeholder="Escribí el título de la tarea..."
                 autoFocus
               />
             </div>
-            <div className="border-t border-slate-100 p-4 flex gap-2">
+            <div className="border-t border-[#F1E9DF] p-4 flex gap-2">
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="flex-1 border border-slate-200 text-slate-600 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors"
+                className="flex-1 border border-[#F1E9DF] text-[#8C7B6E] px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#FBF7F2] transition-colors"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleAddTask}
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"
+                className="flex-1 bg-[#F0701C] hover:bg-[#D55F0F] text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"
               >
                 Agregar
               </button>

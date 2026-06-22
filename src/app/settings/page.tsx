@@ -1,24 +1,22 @@
 const SettingsPage = () => {
   const inputClass =
-    "p-2.5 w-full border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-400 transition-colors bg-white";
+    "p-2.5 w-full border border-[#F1E9DF] rounded-xl text-sm text-[#2A2520] focus:outline-none focus:ring-2 focus:ring-[#F0701C]/20 focus:border-[#F0701C] transition-colors bg-white";
   const labelClass =
-    "block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5";
+    "block text-xs font-bold text-[#8C7B6E] uppercase tracking-wider mb-1.5";
 
   return (
-    <div className="p-6 h-[90vh] flex flex-col gap-6 bg-slate-50 overflow-y-auto w-full">
+    <div className="p-6 h-[90vh] flex flex-col gap-6 bg-[#FBF7F2] overflow-y-auto w-full">
 
-      {/* Page Header */}
       <div className="flex items-center gap-3">
-        <div className="bg-slate-200 rounded-xl p-2.5 text-xl">⚙️</div>
+        <div className="bg-[#F1E9DF] rounded-xl p-2.5 text-xl">⚙️</div>
         <div>
-          <h2 className="text-slate-800 font-bold text-lg">Configuraciones</h2>
-          <p className="text-slate-400 text-xs">Personalizá tu cuenta</p>
+          <h2 className="text-[#2A2520] font-bold text-lg">Configuraciones</h2>
+          <p className="text-[#8C7B6E] text-xs">Personalizá tu cuenta</p>
         </div>
       </div>
 
-      {/* Profile Settings */}
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-card p-6">
-        <h3 className="text-sm font-bold text-slate-700 mb-5">Datos de perfil</h3>
+      <div className="bg-white rounded-2xl border border-[#F1E9DF] shadow-card p-6">
+        <h3 className="text-sm font-bold text-[#2A2520] mb-5">Datos de perfil</h3>
         <form className="space-y-4">
           <div>
             <label className={labelClass}>Nombre</label>
@@ -35,7 +33,7 @@ const SettingsPage = () => {
           <div className="flex justify-end pt-2">
             <button
               type="submit"
-              className="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm"
+              className="bg-[#F0701C] hover:bg-[#D55F0F] text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm"
             >
               Guardar cambios
             </button>
@@ -43,36 +41,35 @@ const SettingsPage = () => {
         </form>
       </div>
 
-      {/* Notification Settings */}
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-card p-6">
-        <h3 className="text-sm font-bold text-slate-700 mb-5">Notificaciones</h3>
+      <div className="bg-white rounded-2xl border border-[#F1E9DF] shadow-card p-6">
+        <h3 className="text-sm font-bold text-[#2A2520] mb-5">Notificaciones</h3>
         <form className="space-y-4">
-          <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 cursor-pointer hover:bg-slate-100 transition-colors">
+          <label className="flex items-center justify-between p-3 rounded-xl bg-[#FBF7F2] cursor-pointer hover:bg-[#F1E9DF]/60 transition-colors">
             <div>
-              <p className="text-sm font-medium text-slate-700">Notificaciones por email</p>
-              <p className="text-xs text-slate-400">Recibí actualizaciones en tu correo</p>
+              <p className="text-sm font-medium text-[#2A2520]">Notificaciones por email</p>
+              <p className="text-xs text-[#8C7B6E]">Recibí actualizaciones en tu correo</p>
             </div>
             <input
               type="checkbox"
               id="emailNotifications"
-              className="w-4 h-4 accent-red-600"
+              className="w-4 h-4 accent-[#F0701C]"
             />
           </label>
-          <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 cursor-pointer hover:bg-slate-100 transition-colors">
+          <label className="flex items-center justify-between p-3 rounded-xl bg-[#FBF7F2] cursor-pointer hover:bg-[#F1E9DF]/60 transition-colors">
             <div>
-              <p className="text-sm font-medium text-slate-700">Notificaciones por SMS</p>
-              <p className="text-xs text-slate-400">Recibí alertas en tu celular</p>
+              <p className="text-sm font-medium text-[#2A2520]">Notificaciones por SMS</p>
+              <p className="text-xs text-[#8C7B6E]">Recibí alertas en tu celular</p>
             </div>
             <input
               type="checkbox"
               id="smsNotifications"
-              className="w-4 h-4 accent-red-600"
+              className="w-4 h-4 accent-[#F0701C]"
             />
           </label>
           <div className="flex justify-end pt-2">
             <button
               type="submit"
-              className="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm"
+              className="bg-[#F0701C] hover:bg-[#D55F0F] text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm"
             >
               Guardar cambios
             </button>

@@ -6,7 +6,7 @@ const StartBtn = () => {
   const start = useStartBtnHook();
   return (
     <motion.button
-      className="bg-[#00DAFD] text-black px-10 py-3 rounded-lg text-lg font-medium hover:bg-red-500 transition mt-2"
+      className="bg-[#F0701C] text-white px-10 py-3 rounded-xl text-lg font-bold hover:bg-[#D55F0F] transition mt-2 shadow-lg shadow-[#F0701C]/25"
       onClick={start}
       initial={{ opacity: 0, x: -50 }}
       animate={{ opacity: 1, x: 0 }}

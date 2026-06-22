@@ -53,7 +53,7 @@ const Dashboard = () => {
       label: "Neto semanal",
       value: formatMoney(summary.net),
       sub: `${summary.hours.toFixed(1)} hs trabajadas`,
-      color: "text-slate-900",
+      color: "text-[#2A2520]",
     },
     {
       label: "Promedio por hora",
@@ -65,7 +65,7 @@ const Dashboard = () => {
       label: "Gastos",
       value: formatMoney(summary.expenses),
       sub: `${summary.kilometers} km recorridos`,
-      color: "text-red-500",
+      color: "text-[#F0701C]",
     },
     {
       label: "Jornadas cargadas",
@@ -77,18 +77,18 @@ const Dashboard = () => {
 
   return (
     <div className="relative w-full h-[90vh]">
-      <div className="flex h-full text-slate-800 w-full">
-        <div className="flex-1 p-6 space-y-5 overflow-y-auto">
-          <section className="bg-slate-900 text-white rounded-2xl p-5 md:p-6 shadow-card-md">
+      <div className="flex h-full text-[#2A2520] w-full">
+        <div className="flex-1 p-6 space-y-5 overflow-y-auto bg-[#FBF7F2]">
+          <section className="bg-[#F0701C] text-white rounded-2xl p-5 md:p-6 shadow-card-md">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
               <div>
-                <p className="text-xs text-slate-400 font-semibold uppercase tracking-widest">
+                <p className="text-xs text-orange-100 font-semibold uppercase tracking-widest">
                   {today.charAt(0).toUpperCase() + today.slice(1)}
                 </p>
                 <h1 className="text-2xl md:text-3xl font-black mt-2">
                   {firstName ? `${firstName}, tu semana va en ${formatMoney(summary.net)}` : "Tu semana rentable"}
                 </h1>
-                <p className="text-sm text-slate-300 mt-2 max-w-2xl">
+                <p className="text-sm text-orange-100 mt-2 max-w-2xl">
                   La app ahora gira alrededor de jornadas: cargás ingresos y gastos,
                   y el sistema te devuelve neto, horas y rendimiento.
                 </p>
@@ -96,13 +96,13 @@ const Dashboard = () => {
               <div className="flex flex-col sm:flex-row gap-2">
                 <Link
                   href="/income"
-                  className="bg-red-600 hover:bg-red-700 text-white rounded-xl px-4 py-3 text-sm font-bold text-center"
+                  className="bg-white text-[#F0701C] hover:bg-orange-50 rounded-xl px-4 py-3 text-sm font-bold text-center transition-colors"
                 >
                   Cargar jornada
                 </Link>
                 <Link
                   href="/cost-entry"
-                  className="bg-white/10 hover:bg-white/15 text-white rounded-xl px-4 py-3 text-sm font-bold text-center"
+                  className="bg-white/15 hover:bg-white/25 text-white rounded-xl px-4 py-3 text-sm font-bold text-center transition-colors"
                 >
                   Agregar gasto
                 </Link>
@@ -112,61 +112,61 @@ const Dashboard = () => {
 
           <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {statCards.map((card) => (
-              <div key={card.label} className="bg-white rounded-2xl p-4 border border-slate-100 shadow-card">
-                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
+              <div key={card.label} className="bg-white rounded-2xl p-4 border border-[#F1E9DF] shadow-card">
+                <p className="text-[10px] text-[#8C7B6E] font-bold uppercase tracking-wider">
                   {card.label}
                 </p>
                 <p className={`text-xl font-black mt-1 ${card.color}`}>{card.value}</p>
-                <p className="text-xs text-slate-400 mt-1">{card.sub}</p>
+                <p className="text-xs text-[#8C7B6E] mt-1">{card.sub}</p>
               </div>
             ))}
           </section>
 
           {latestSession && (
             <section className="grid grid-cols-1 xl:grid-cols-[1.2fr_0.8fr] gap-5">
-              <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-card">
+              <div className="bg-white p-5 rounded-2xl border border-[#F1E9DF] shadow-card">
                 <div className="flex items-center justify-between mb-5">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-800">Rentabilidad por jornada</h3>
-                    <p className="text-xs text-slate-400 mt-0.5">Bruto, gastos y neto conectados</p>
+                    <h3 className="text-sm font-bold text-[#2A2520]">Rentabilidad por jornada</h3>
+                    <p className="text-xs text-[#8C7B6E] mt-0.5">Bruto, gastos y neto conectados</p>
                   </div>
-                  <Link href="/reports" className="text-xs font-bold text-red-500 hover:text-red-600">
+                  <Link href="/reports" className="text-xs font-bold text-[#F0701C] hover:text-[#D55F0F]">
                     Ver reportes
                   </Link>
                 </div>
                 <div className="h-60">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData} barSize={18} margin={{ top: 0, right: 0, left: -10, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-                      <XAxis dataKey="date" tick={{ fontSize: 11, fill: "#94a3b8" }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fontSize: 11, fill: "#94a3b8" }} axisLine={false} tickLine={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#F1E9DF" vertical={false} />
+                      <XAxis dataKey="date" tick={{ fontSize: 11, fill: "#8C7B6E" }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fontSize: 11, fill: "#8C7B6E" }} axisLine={false} tickLine={false} />
                       <Tooltip
-                        cursor={{ fill: "#f8fafc" }}
+                        cursor={{ fill: "#FBF7F2" }}
                         formatter={(value: number) => formatMoney(value)}
                         contentStyle={{
                           borderRadius: "12px",
-                          border: "1px solid #e2e8f0",
-                          boxShadow: "0 4px 12px rgb(0 0 0 / 0.08)",
+                          border: "1px solid #F1E9DF",
+                          boxShadow: "0 4px 12px rgb(0 0 0 / 0.06)",
                           fontSize: "12px",
                         }}
                       />
                       <Bar dataKey="bruto" name="Bruto" fill="#2563eb" radius={[6, 6, 0, 0]} />
-                      <Bar dataKey="gastos" name="Gastos" fill="#E63946" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="gastos" name="Gastos" fill="#F0701C" radius={[6, 6, 0, 0]} />
                       <Bar dataKey="neto" name="Neto" fill="#10b981" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-card">
-                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
+              <div className="bg-white p-5 rounded-2xl border border-[#F1E9DF] shadow-card">
+                <p className="text-[10px] text-[#8C7B6E] font-bold uppercase tracking-wider">
                   Ultima jornada
                 </p>
                 <div className="mt-3">
-                  <h3 className="text-lg font-black text-slate-900">
+                  <h3 className="text-lg font-black text-[#2A2520]">
                     {getSessionLabel(latestSession.date)} · {latestSession.platform}
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-[#8C7B6E] mt-1">
                     {latestSession.startTime} a {latestSession.endTime} · {getSessionHours(latestSession).toFixed(1)} hs
                   </p>
                 </div>
@@ -175,28 +175,28 @@ const Dashboard = () => {
                     <p className="text-[10px] font-bold text-emerald-700 uppercase">Neto</p>
                     <p className="text-lg font-black text-emerald-700">{formatMoney(getNetIncome(latestSession))}</p>
                   </div>
-                  <div className="rounded-xl bg-blue-50 p-3">
-                    <p className="text-[10px] font-bold text-blue-700 uppercase">Por hora</p>
-                    <p className="text-lg font-black text-blue-700">{formatMoney(getHourlyNet(latestSession))}</p>
+                  <div className="rounded-xl bg-[#FFF5EE] p-3">
+                    <p className="text-[10px] font-bold text-[#F0701C] uppercase">Por hora</p>
+                    <p className="text-lg font-black text-[#F0701C]">{formatMoney(getHourlyNet(latestSession))}</p>
                   </div>
                 </div>
-                <p className="text-sm text-slate-500 mt-5 leading-relaxed">
+                <p className="text-sm text-[#8C7B6E] mt-5 leading-relaxed">
                   {latestSession.note || "Sin nota cargada para esta jornada."}
                 </p>
               </div>
             </section>
           )}
 
-          <section className="bg-white p-5 rounded-2xl border border-slate-100 shadow-card">
-            <h3 className="text-sm font-bold text-slate-800 mb-4">Historial conectado</h3>
+          <section className="bg-white p-5 rounded-2xl border border-[#F1E9DF] shadow-card">
+            <h3 className="text-sm font-bold text-[#2A2520] mb-4">Historial conectado</h3>
             <ul className="space-y-1">
               {orderedSessions.slice(0, 5).map((session) => (
-                <li key={session.id} className="flex justify-between items-center p-3 rounded-xl hover:bg-slate-50 transition-colors">
+                <li key={session.id} className="flex justify-between items-center p-3 rounded-xl hover:bg-[#FBF7F2] transition-colors">
                   <div>
-                    <p className="text-sm font-bold text-slate-700">
+                    <p className="text-sm font-bold text-[#2A2520]">
                       {getSessionLabel(session.date)} · {session.platform}
                     </p>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-[#8C7B6E]">
                       {getSessionHours(session).toFixed(1)} hs · {session.kilometers} km · gastos {formatMoney(getExpenseTotal(session.expenses))}
                     </p>
                   </div>

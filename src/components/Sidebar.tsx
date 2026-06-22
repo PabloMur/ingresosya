@@ -16,7 +16,7 @@ const Sidebar = () => {
 
   return (
     active && (
-      <aside className="hidden bg-slate-900 border-r border-slate-800 h-[90vh] md:w-[220px] md:min-w-[220px] md:flex flex-col justify-between items-center">
+      <aside className="hidden bg-[#2A2520] border-r border-[#3D2F26] h-[90vh] md:w-[220px] md:min-w-[220px] md:flex flex-col justify-between items-center">
         <ul className="flex flex-col justify-start items-start w-full p-3 gap-0.5 mt-2">
           <NavigationBtn route={"/home"} icon={home} variant="dark">
             Inicio
@@ -45,7 +45,7 @@ const Sidebar = () => {
         </ul>
 
         <div className="pb-5 w-full px-3">
-          <div className="border-t border-slate-800 pt-3">
+          <div className="border-t border-[#3D2F26] pt-3">
             <CloseSession />
           </div>
         </div>

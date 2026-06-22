@@ -59,22 +59,22 @@ const CostEntryPage = () => {
   };
 
   const inputClass =
-    "p-2.5 w-full border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-400 transition-colors bg-white";
+    "p-2.5 w-full border border-[#F1E9DF] rounded-xl text-sm text-[#2A2520] focus:outline-none focus:ring-2 focus:ring-[#F0701C]/20 focus:border-[#F0701C] transition-colors bg-white";
   const labelClass =
-    "block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5";
+    "block text-xs font-bold text-[#8C7B6E] uppercase tracking-wider mb-1.5";
 
   return (
-    <div className="p-6 h-[90vh] flex flex-col gap-6 bg-slate-50 overflow-y-auto w-full">
+    <div className="p-6 h-[90vh] flex flex-col gap-6 bg-[#FBF7F2] overflow-y-auto w-full">
       <div className="flex items-center gap-3">
         <div className="bg-amber-100 rounded-xl p-2.5 text-xl">📋</div>
         <div>
-          <h2 className="text-slate-800 font-bold text-lg">Agregar gasto</h2>
-          <p className="text-slate-400 text-xs">Los gastos impactan directo en el neto de la jornada</p>
+          <h2 className="text-[#2A2520] font-bold text-lg">Agregar gasto</h2>
+          <p className="text-[#8C7B6E] text-xs">Los gastos impactan directo en el neto de la jornada</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-5">
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-card p-6">
+        <div className="bg-white rounded-2xl border border-[#F1E9DF] shadow-card p-6">
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
               <label className={labelClass}>Jornada</label>
@@ -111,26 +111,26 @@ const CostEntryPage = () => {
             </div>
 
             <div className="flex justify-end">
-              <button type="submit" className="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
+              <button type="submit" className="bg-[#F0701C] hover:bg-[#D55F0F] text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm">
                 Agregar gasto
               </button>
             </div>
           </form>
         </div>
 
-        <aside className="bg-white rounded-2xl border border-slate-100 shadow-card p-5 h-fit">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+        <aside className="bg-white rounded-2xl border border-[#F1E9DF] shadow-card p-5 h-fit">
+          <p className="text-[10px] font-bold text-[#8C7B6E] uppercase tracking-widest">
             Impacto en jornada
           </p>
           {selectedSession ? (
             <>
-              <h3 className="text-base font-black text-slate-800 mt-3">
+              <h3 className="text-base font-black text-[#2A2520] mt-3">
                 {getSessionLabel(selectedSession.date)} · {selectedSession.platform}
               </h3>
               <div className="grid grid-cols-2 gap-3 mt-4">
-                <div className="bg-red-50 rounded-xl p-3">
-                  <p className="text-[10px] font-bold text-red-500 uppercase">Gastos</p>
-                  <p className="text-lg font-black text-red-500">
+                <div className="bg-[#FFF5EE] rounded-xl p-3">
+                  <p className="text-[10px] font-bold text-[#F0701C] uppercase">Gastos</p>
+                  <p className="text-lg font-black text-[#F0701C]">
                     {formatMoney(getExpenseTotal(selectedSession.expenses))}
                   </p>
                 </div>
@@ -143,15 +143,15 @@ const CostEntryPage = () => {
               </div>
               <ul className="mt-4 space-y-2">
                 {selectedSession.expenses.map((expense) => (
-                  <li key={expense.id} className="flex justify-between gap-3 text-sm border-b border-slate-100 pb-2">
-                    <span className="text-slate-500 truncate">{expense.category} · {expense.description}</span>
-                    <span className="font-bold text-slate-700">{formatMoney(expense.amount)}</span>
+                  <li key={expense.id} className="flex justify-between gap-3 text-sm border-b border-[#F1E9DF] pb-2">
+                    <span className="text-[#8C7B6E] truncate">{expense.category} · {expense.description}</span>
+                    <span className="font-bold text-[#2A2520]">{formatMoney(expense.amount)}</span>
                   </li>
                 ))}
               </ul>
             </>
           ) : (
-            <p className="text-sm text-slate-400 mt-3">Cargá una jornada para poder asociar gastos.</p>
+            <p className="text-sm text-[#8C7B6E] mt-3">Cargá una jornada para poder asociar gastos.</p>
           )}
         </aside>
       </div>

@@ -10,7 +10,7 @@ const Header = () => {
 
   return (
     active && (
-      <header className="bg-white h-[10vh] px-6 md:px-8 flex justify-between items-center border-b border-slate-200 shadow-sm relative z-10">
+      <header className="bg-[#FBF7F2] h-[10vh] px-6 md:px-8 flex justify-between items-center border-b border-[#F1E9DF] relative z-10">
         <Logo />
         <WelcomeMessage />
         <BurgerBtn />
